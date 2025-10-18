@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}登录 - 企业财务系统{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded shadow p-6">
+  <div class="mb-6 text-center">
+    <div class="mx-auto h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center">🏢</div>
+    <h1 class="text-xl font-semibold mt-2">企业财务系统登录</h1>
+  </div>
+  <form method="post" action="/login" class="space-y-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <div>
+      <label class="block text-sm font-medium text-gray-700">邮箱或用户名</label>
+      <input type="text" name="identifier" required class="mt-1 block w-full rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" placeholder="email@example.com 或用户名" />
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">密码</label>
+      <input type="password" name="password" required class="mt-1 block w-full rounded border-gray-300 focus:border-blue-500 focus:ring-blue-500" />
+    </div>
+    <div class="flex items-center justify-between">
+      <label class="inline-flex items-center">
+        <input type="checkbox" name="remember_me" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+        <span class="ml-2 text-sm text-gray-700">记住我</span>
+      </label>
+      <a href="/forgot-password" class="text-sm text-blue-600 hover:underline">忘记密码？</a>
+    </div>
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">登录</button>
+  </form>
+</div>
+{% endblock %}
